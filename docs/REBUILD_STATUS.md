@@ -28,6 +28,14 @@ place", never "a customer was watched using it".
 | Secrets committed to the repo | None found by pattern scan (the one hit is a dummy key in a test) |
 | Repo visibility | Public, which the AGPL licence of Swiss Ephemeris requires |
 
+## 29 Nov 2026 follow-up
+
+- The production build passed. A local crawl served 74 English and Hindi public URLs from the sitemap and the chat preview. This run used the credential-free fallback data, so it did not cover database-backed profiles or custom pages.
+- Chromium checks at 390 px and 1280 px passed on the English and Hindi homepages, pricing, the astrologer directory, chat preview and Ask. Checks covered horizontal overflow, runtime exceptions and the yearly pricing toggle.
+- All six AI reading pages display the AI disclosure. Public AI chat prices use the actual flat session charge, the unsupported membership popularity badge is gone, and the footer links to the public source repository.
+- The Hindi homepage appears in the sitemap with English and Hindi alternatives. Other page translations remain open.
+- The live `www.astronomers.in` endpoint returned HTTP 402 with Vercel's `DEPLOYMENT_DISABLED` response. The connected Vercel team could not find that deployment, so production verification remains blocked.
+
 ## Trust and compliance
 
 | Feature | Status | Evidence |

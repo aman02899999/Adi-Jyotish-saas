@@ -32,6 +32,7 @@ export async function SiteFooter() {
         <Link href="/terms">{t("terms")}</Link>
         <Link href="/privacy">{t("privacy")}</Link>
         <Link href="/refund-policy">{t("refundPolicy")}</Link>
+        <a href="https://github.com/aman02899999/Adi-Jyotish-saas">{t("sourceCode")}</a>
         <Link href="/practitioner/login">{t("practitionerSignIn")}</Link>
         <Link href="/admin/login">{t("studioAdmin")}</Link>
         <span>{t("disclaimer")}</span>

@@ -12,11 +12,15 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
   const updated = new Date();
+  const home = new URL("/", site).toString();
+  const hindiHome = new URL("/hi", site).toString();
+  const homeAlternates = { languages: { en: home, hi: hindiHome, "x-default": home } };
   const people = await getMarketplacePractitioners();
   const posts = getAllPosts();
   const [personas, customPages] = await Promise.all([getActivePersonas().then((rows) => rows.filter(isPersonaOffered)), getPublishedCustomPages()]);
   return [
-    { url: new URL("/", site).toString(), lastModified: updated, changeFrequency: "weekly", priority: 1 },
+    { url: home, changeFrequency: "weekly", priority: 1, alternates: homeAlternates },
+    { url: hindiHome, changeFrequency: "weekly", priority: 1, alternates: homeAlternates },
     { url: new URL("/astrologers", site).toString(), lastModified: updated, changeFrequency: "daily", priority: 0.95 },
     // The storefront itself (shop/product/cart/checkout/compare) is offline for now — see the
     // comment atop /gemstones/page.tsx — so only the coming-soon index and the still-live free
