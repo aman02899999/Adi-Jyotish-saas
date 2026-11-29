@@ -34,6 +34,7 @@ export default async function ChatPreviewPage({ params }: { params: Promise<{ lo
       </div>
       <footer className={styles.footer}>
         <span>{hindi ? "ज्योतिष एक परंपरा है। इसे आत्मचिंतन के लिए इस्तेमाल करें।" : "Astrology is a tradition for reflection."}</span>
+        <a href="https://www.instagram.com/adi_jyotish_guru/">Instagram</a>
         <Link href="/privacy">{hindi ? "गोपनीयता" : "Privacy"}</Link>
         <a href="https://github.com/aman02899999/Adi-Jyotish-saas">{hindi ? "सोर्स कोड" : "Source code"}</a>
       </footer>

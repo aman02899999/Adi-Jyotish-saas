@@ -28,3 +28,15 @@ Spend AWS credits on disposable tests only. If Bedrock Playground is available w
 | Launch | Verify mobile accessibility, bilingual URLs and redirects, staging payments, backups, monitoring, and recovery with AWS disabled. |
 
 Official references are [AWS Free Plan](https://aws.amazon.com/free/free-tier-faqs/), [Instagram API publishing](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api), [Facebook Page Feed](https://developers.facebook.com/docs/graph-api/reference/page/feed/), and [YouTube uploads](https://developers.google.com/youtube/v3/docs/videos/insert).
+
+## Channel setup and membership target
+
+Use **Adi Jyotish Guru** for the Facebook Page and YouTube channel. Try **@adi_jyotish_guru** where available to match the existing Instagram profile. Suggested bio: “Explore Vedic astrology in Hindi and English. Learn about Kundli and Panchang, try our tools, or book a consultation at Astronomers.in.”
+
+- [Create a Facebook Page](https://www.facebook.com/pages/create) from the owner's existing Facebook account. In Meta Business Suite, link the professional Instagram account to the Page. Set up the Meta app and confirm permissions for each publishing feature separately.
+- [Create a YouTube channel](https://support.google.com/youtube/answer/1646861) from the owner's Google account. Enable YouTube Data API v3 in the selected Google Cloud project. Authorize the intended channel and save the OAuth credentials in a private environment. Public uploads from certain unaudited projects are restricted to private viewing.
+- Run `node --env-file=.env.local scripts/check-social-connections.mjs` with the environment variable names in the script. For YouTube, include a channel-read scope for this check. It verifies configured destinations without publishing and keeps tokens and provider response bodies out of terminal output. A passing check does not establish permission to post.
+
+GoDaddy's screenshot shows separate apex and www targets. In the active hosting dashboard, confirm which target should serve the site and which should redirect. Check TLS and redirects on staging before changing records. The screenshot also shows a claim value under `_dmarc`. Check this with the email provider before configuring marketing email.
+
+The Admin Insights membership planner starts at 90 Plus × ₹299 and 30 Pro × ₹799, or ₹50,880 gross monthly billings. This is a planning scenario. Consultations, refunds, gateway fees, taxes and actual subscription activity are outside the estimate. Track social visits, tool usage, checkout starts, verified subscription payments and renewals to measure conversion.
