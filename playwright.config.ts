@@ -33,7 +33,7 @@ export default defineConfig({
       stdout: "pipe",
     },
     {
-      command: "npm run dev",
+      command: "npm run dev -- --hostname localhost",
       url: "http://localhost:3000",
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,

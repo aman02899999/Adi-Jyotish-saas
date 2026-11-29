@@ -68,14 +68,14 @@ export function PricingPlans({ plans, memberSignedIn, member, currentSubscriptio
     <>
       <div className="pricing-toggle">
         <button className={interval === "monthly" ? "active" : ""} onClick={() => setInterval("monthly")}>Monthly</button>
-        <button className={interval === "yearly" ? "active" : ""} onClick={() => setInterval("yearly")}>Yearly <small>save ~20%</small></button>
+        <button className={interval === "yearly" ? "active" : ""} onClick={() => setInterval("yearly")}>Yearly</button>
       </div>
 
       {!razorpayConfigured && <div className="finance-config-note pricing-config-note"><Sparkles size={18} /><div><strong>Memberships open soon</strong><span>Online billing is being configured. Check back shortly to subscribe.</span></div></div>}
       {razorpayConfigured && <p className="legal-note">Billing is handled securely by Razorpay — cancel anytime from your dashboard.</p>}
 
       <p className="pricing-recommend">
-        <strong>Not sure which to pick?</strong> New here — start on <strong>Free</strong>, no commitment, browse and book anytime. Booking more than once a month — look for the <strong>“Most chosen”</strong> badge below; for most members it pays for itself by the second session&rsquo;s discount.
+        Start on <strong>Free</strong> to browse practitioners and book individual consultations. Compare paid plans for membership benefits.
       </p>
 
       <div className="pricing-grid">
@@ -92,9 +92,8 @@ export function PricingPlans({ plans, memberSignedIn, member, currentSubscriptio
           const canSubscribe = razorpayConfigured && price != null && (interval === "yearly" ? plan.razorpayPlanIdYearly : plan.razorpayPlanIdMonthly);
           return (
             <article className={`pricing-card ${plan.highlighted ? "pricing-card--highlight" : ""}`} key={plan.id}>
-              {plan.highlighted && <span className="pricing-badge">Most chosen</span>}
               <header><h2>{plan.name}</h2><p>{plan.tagline}</p></header>
-              <div className="pricing-price"><strong>₹{price ?? plan.priceMonthly}</strong><span>/{interval === "yearly" ? "year" : "month"}</span></div>
+              <div className="pricing-price">{price == null ? <strong>Unavailable</strong> : <><strong>₹{price}</strong><span>/{interval === "yearly" ? "year" : "month"}</span></>}</div>
               <ul>{plan.features.split("\n").filter(Boolean).map((feature) => <li key={feature}><Check size={14} /> {feature}</li>)}</ul>
               {isCurrent
                 ? <Link href="/dashboard/billing" className="button pricing-cta">Manage in Billing</Link>

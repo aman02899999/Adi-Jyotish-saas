@@ -20,7 +20,7 @@ export default async function PrivacyPage() {
         <p className="eyebrow"><span /> Legal</p>
         <h1>Privacy Policy</h1>
         <p>Your birth details are among the most personal information you can share. Here is exactly what we collect, why, and how it&rsquo;s protected.</p>
-        <span className="legal-updated">Last updated 30 July 2026</span>
+        <span className="legal-updated">Last updated 29 November 2026</span>
       </section>
 
       <section className="shell legal-body">
@@ -29,6 +29,7 @@ export default async function PrivacyPage() {
         <ul>
           <li><strong>Account information</strong> — name, email, phone number, and a securely hashed password (or, if you sign in with Google, an identifier from Google — we never see your Google password).</li>
           <li><strong>Birth details</strong> — birth date, time, and place, used to compute your astrological chart, Panchang, matches, and readings. This is the most sensitive information you provide us.</li>
+          <li><strong>Reading photos</strong> — if you submit a palm or face reading, we store the photos you upload and send them to Google to generate your reading.</li>
           <li><strong>Consultation content</strong> — chat messages, session notes, and reviews created while using the marketplace.</li>
           <li><strong>Payment information</strong> — handled by Razorpay; we store the resulting transaction ID and amount, never your full card, UPI, or bank number.</li>
           <li><strong>Usage information</strong> — pages visited, device/browser type, and IP address, used for security (rate limiting, fraud prevention) and, where analytics is enabled, aggregate product improvement.</li>
@@ -45,10 +46,10 @@ export default async function PrivacyPage() {
         <p>We do not sell your personal information, and we do not use your birth details for anything beyond generating the readings and matches you request.</p>
 
         <h2>3. Who we share it with</h2>
-        <p>Your birth details and consultation content are shared only with the practitioner you choose to book or chat with, so they can prepare and deliver your reading. We also share limited data with service providers who help us run Jyotish, each bound to use it only for that purpose:</p>
+        <p>For practitioner consultations, we share the details needed for the practitioner you choose to prepare and deliver your reading. We also share limited data with service providers who help us run Jyotish, each bound to use it only for that purpose:</p>
         <ul>
           <li><strong>Razorpay</strong> — payment processing.</li>
-          <li><strong>Google (Gemini API)</strong> — generates AI reading text from the question and chart context you provide; Google does not use this data to train its own models when accessed via the API.</li>
+          <li><strong>Google (Gemini API)</strong> — generates AI readings from the information you submit, including photos for palm and face readings.</li>
           <li><strong>Resend</strong> — delivers transactional emails (receipts, confirmations).</li>
           <li><strong>Pusher / Ably</strong> — powers real-time chat delivery.</li>
           <li><strong>Firebase (Google)</strong> — if you choose to sign in with Google, authenticates that sign-in.</li>

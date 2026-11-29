@@ -202,6 +202,7 @@ export function FaceReadingForm({ member, price, currency, onlinePaymentsAvailab
         <label className="wide"><span>Aapka naam</span><div><UserRound size={16} /><input value={clientName} onChange={(event) => setClientName(event.target.value)} placeholder="Poora naam" /></div></label>
       </div>
 
+      <p className="palm-upload-tip">Reading submit karne par hum aapki tasveerein store karte hain aur AI reading banane ke liye Google ko bhejte hain. <Link href="/privacy">Privacy policy</Link></p>
       <div className="face-upload-grid">
         {photos.map((photo, index) => (
           <div className="face-upload-tile face-upload-tile--filled" key={photo.preview}>
@@ -211,11 +212,13 @@ export function FaceReadingForm({ member, price, currency, onlinePaymentsAvailab
           </div>
         ))}
         {photos.length < MAX_PHOTOS && (
-          <div className="face-upload-tile face-upload-tile--empty" onClick={() => inputRef.current?.click()}>
+          <>
             <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(event) => { if (event.target.files?.length) pickFiles(event.target.files); event.target.value = ""; }} />
-            {photos.length === 0 ? <UploadCloud size={22} /> : <Plus size={22} />}
-            <span>{photos.length === 0 ? "Photo chunein" : "Aur jodein"}</span>
-          </div>
+            <button type="button" className="face-upload-tile face-upload-tile--empty" onClick={() => inputRef.current?.click()}>
+              {photos.length === 0 ? <UploadCloud size={22} /> : <Plus size={22} />}
+              <span>{photos.length === 0 ? "Photo chunein" : "Aur jodein"}</span>
+            </button>
+          </>
         )}
       </div>
       <p className="palm-upload-tip">Tip: 1 se {MAX_PHOTOS} tak tasveerein bhej sakte hain (alag angles jitna behtar) — acchi roshni mein, seedhe camera ki taraf dekhkar, bina chashme/topi ke photo lein.</p>

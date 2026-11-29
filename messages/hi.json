@@ -27,6 +27,7 @@
     "cart": "{count, plural, =0 {Cart dekhein} one {Cart dekhein (# item)} other {Cart dekhein (# items)}}"
   },
   "Footer": {
+    "sourceCode": "सोर्स कोड",
     "about": "About us",
     "contact": "Contact us",
     "trustSecure": "Secure Razorpay payments",
