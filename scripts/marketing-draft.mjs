@@ -1,0 +1,42 @@
+import { mkdir, writeFile } from "node:fs/promises";
+
+const calendar = [
+  ["What a Kundli shows", "कुंडली क्या दिखाती है?", "kundli", "A Kundli maps the planetary positions used in traditional Jyotish for a date, time and place.", "Kundli जन्म के समय और स्थान के आधार पर ग्रहों की पारंपरिक स्थिति दिखाती है।"],
+  ["Three words to know in Panchang", "पंचांग के तीन शब्द", "panchang", "Start with tithi, nakshatra and yoga. Each describes a different part of the traditional calendar.", "Tithi, nakshatra और yoga से शुरुआत करें। तीनों पंचांग के अलग पहलू बताते हैं।"],
+  ["What goes into Kundli matching?", "कुंडली मिलान कैसे होता है?", "kundli-matching", "Ashtakoot compares eight traditional factors in two charts. A score can be a starting point for reflection.", "Ashtakoot दो कुंडलियों के आठ पहलू देखता है। स्कोर को बातचीत की शुरुआत की तरह लें।"],
+  ["Explore your daily horoscope", "आज का राशिफल", "horoscope", "Use a horoscope as a prompt for reflection and choose one practical intention for the day.", "आज का rashifal पढ़कर दिन के लिए एक छोटा, practical इरादा तय करें।"],
+];
+
+const date = new Date();
+const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", dateStyle: "short" }).formatToParts(date);
+const part = (type) => day.find((entry) => entry.type === type).value;
+const stamp = `${part("year")}-${part("month")}-${part("day")}`;
+const week = Math.floor(Date.parse(stamp) / (7 * 86_400_000));
+const [title, hindiTitle, path, english, hinglish] = calendar[week % calendar.length];
+const url = new URL(path, "https://www.astronomers.in/");
+function tracked(channel) {
+  const link = new URL(url);
+  link.search = new URLSearchParams({ utm_source: channel, utm_medium: "organic_social", utm_campaign: `jyotish-week-${week}` });
+  return link.href;
+}
+
+const draft = {
+  status: "draft",
+  date: stamp,
+  topic: title,
+  instagram: {
+    caption: `${hindiTitle}\n${hinglish}\n${english}\nFind the tool through the link in bio.\n#Jyotish #VedicAstrology`,
+    bioLink: tracked("instagram"),
+    assetBrief: "Create a vertical card with an original illustration and the Hindi title. Add alt text before posting.",
+  },
+  facebook: { message: `${title}\n\n${english}\n\n${hinglish}\n\n${tracked("facebook")}` },
+  youtube: {
+    title: `${hindiTitle} | ${title}`,
+    narration: `${hindiTitle} ${hinglish} ज़्यादा जानने के लिए Astronomers.in का टूल खोलें।`,
+    description: `${english}\nExplore the tool: ${tracked("youtube")}`,
+    assetBrief: "Record a short vertical video. Use original visuals and audio and add readable captions.",
+  },
+};
+const output = process.argv[2] ?? "marketing-output";
+await mkdir(output, { recursive: true });
+await writeFile(`${output}/${stamp}.json`, JSON.stringify(draft, null, 2) + "\n");
