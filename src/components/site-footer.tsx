@@ -20,6 +20,7 @@ export async function SiteFooter() {
         <Link href="/blog">{t("journal")}</Link>
         <Link href="/pricing">{t("pricing")}</Link>
         <Link href="/dashboard">{t("dashboard")}</Link>
+        <a href="https://www.instagram.com/adi_jyotish_guru/">Instagram</a>
       </div>
       <small>{t("copyright", { year: new Date().getFullYear() })} · <FooterSupportEmail /></small>
       <div className="footer__trust">

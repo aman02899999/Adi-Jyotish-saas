@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { JyotishHero } from "./chat-preview/jyotish-hero";
 import nextDynamic from "next/dynamic";
 import {
   ArrowRight,
@@ -115,7 +116,7 @@ const freeToolGroups = [
 ];
 
 export default async function HomePage() {
-  const t = await getTranslations("Home");
+  const [t, locale] = await Promise.all([getTranslations("Home"), getLocale()]);
   const defaultSign = ZODIAC_SIGNS[0];
   const [services, stats, liveExperts, testimonials, seniorAstrologers, onlineCount, defaultHoroscope, hero, member, panchang] = await Promise.all([getPublishedServices(), getHomepageStats(), getLivePractitioners(), getFeaturedTestimonials(), getSeniorAstrologers(), getOnlineNowCount(), getDailyHoroscope(defaultSign.key).catch(() => null), getHomeHeroContent(), getCurrentMember().catch(() => null), getTodayPanchang().catch(() => null)]);
   const railItems = buildRailItems({
@@ -136,7 +137,7 @@ export default async function HomePage() {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: "Jyotish",
+        name: "Adi Jyotish Guru",
         url: getSiteUrl().toString(),
         logo: new URL("/images/vedic-hero.jpg", getSiteUrl()).toString(),
         description: "Authentic Vedic astrology readings, cosmic insights, and auspicious timing.",
@@ -147,37 +148,12 @@ export default async function HomePage() {
       }} />
       <SiteHeader />
 
-      <section className="hero-cosmic">
-        <div className="hero shell">
-          <div className="hero-copy reveal">
-            <p className="eyebrow"><span /> {hero.eyebrow}</p>
-            <h1>{hero.headline}<br /><em>{hero.headlineEm}</em></h1>
-            <p className="hero-lead">
-              {hero.lead}
-            </p>
-            <div className="hero-actions">
-              <Link href={hero.primaryCtaHref} className="button">{hero.primaryCtaLabel} <ArrowRight size={17} /></Link>
-              <Link href={hero.secondaryCtaHref} className="button button--ghost">{hero.secondaryCtaLabel}</Link>
-            </div>
-            <div className="hero-proof">
-              <div className="avatar-stack" aria-hidden="true">
-                {liveExperts.slice(0, 3).map((expert) => <span key={expert.id}>{expert.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>)}
-              </div>
-              {/* No rating yet shows no number at all; a bare dash here read as a broken stat. */}
-              <div>{stats.averageRating > 0 && <strong>{stats.averageRating}</strong>} {stats.averageRating > 0 && (
-                // Filled to the actual average rather than five fixed stars, which showed a
-                // perfect score beside any number at all.
-                <span className="stars" role="img" aria-label={`${stats.averageRating} out of 5`}>
-                  {"★".repeat(Math.round(stats.averageRating))}<span className="stars__empty">{"★".repeat(5 - Math.round(stats.averageRating))}</span>
-                </span>
-              )}<small>{stats.consultationsDelivered >= 100 ? t("hero.trustedByCount", { count: stats.consultationsDelivered }) : t("hero.trustedByGrowing")}</small></div>
-            </div>
-          </div>
+      <div className="shell">
+        <JyotishHero language={locale === "hi" ? "hi" : "en"} copy={locale === "hi" ? undefined : hero} />
+      </div>
 
-          <div className="reveal reveal--delay">
-            <FreeChartTeaser kundliPrice={AI_KUNDLI_PRICE} currency={AI_READING_CURRENCY} signedIn={Boolean(member)} />
-          </div>
-        </div>
+      <section className="shell" style={{ marginBlock: "2rem" }} aria-label={locale === "hi" ? "मुफ़्त कुंडली" : "Free birth chart"}>
+        <FreeChartTeaser kundliPrice={AI_KUNDLI_PRICE} currency={AI_READING_CURRENCY} signedIn={Boolean(member)} />
       </section>
 
       <LiveOfferRail items={railItems} />

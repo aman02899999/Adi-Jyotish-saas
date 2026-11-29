@@ -69,15 +69,18 @@ const nextConfig: NextConfig = {
   },
 };
 
-// The officially supported way to run @sentry/nextjs: readable production stack traces via
-// source maps (only actually uploaded when SENTRY_AUTH_TOKEN is set — silent no-op otherwise,
-// never blocks the build) and treeshake.removeDebugLogging to strip Sentry's own internal debug
-// logger strings from the client bundle.
-export default withSentryConfig(withNextIntl(withBundleAnalyzer(nextConfig)), {
+const appConfig = withNextIntl(withBundleAnalyzer(nextConfig));
+const sentryEnabled = Boolean(
+  process.env.SENTRY_AUTH_TOKEN || process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN,
+);
+
+// Keep observability opt-in and disable the build plugin's own telemetry.
+export default sentryEnabled ? withSentryConfig(appConfig, {
   silent: true,
+  telemetry: false,
   org: process.env.SENTRY_ORG,
   project: process.env.SENTRY_PROJECT,
   authToken: process.env.SENTRY_AUTH_TOKEN,
   sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
   webpack: { treeshake: { removeDebugLogging: true }, automaticVercelMonitors: false },
-});
+}) : appConfig;

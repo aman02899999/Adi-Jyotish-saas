@@ -9,9 +9,9 @@ import { isRazorpayConfigured } from "@/lib/razorpay";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Acharya Devraj Bhardwaj · Mukh Samudrik Shastra (Face Reading)",
+  title: "AI · Acharya Devraj Bhardwaj · Mukh Samudrik Shastra (Face Reading)",
   description: "Upload a clear face photo and receive a full Hinglish Mukh Samudrik Shastra (face reading) report from Acharya Devraj Bhardwaj — personality, career, and relationships, read from your features.",
-  openGraph: { title: "Acharya Devraj Bhardwaj · Face Reading", description: "Upload your photo, pay once, get your personal Hinglish Mukh Samudrik report.", url: "/face-reading" },
+  openGraph: { title: "AI · Acharya Devraj Bhardwaj · Face Reading", description: "Upload your photo, pay once, get your personal Hinglish Mukh Samudrik report.", url: "/face-reading" },
 };
 
 export default async function FaceReadingPage() {
@@ -23,7 +23,7 @@ export default async function FaceReadingPage() {
 
       <section className="ask-hero shell">
         <div className="ask-hero__copy reveal">
-          <p className="eyebrow"><span /> Ultra-premium · Mukh Samudrik Shastra</p>
+          <p className="eyebrow"><span /> AI face reading</p>
           <h1>Acharya Devraj<br /><em>Bhardwaj.</em></h1>
           <p className="ask-hero__lead">Apne chehre ki ek saaf tasveer bhejein — Acharya Devraj Bhardwaj use dhyan se padhkar aapke vyaktitva, career, aur rishton par ek poori Hinglish report taiyaar karte hain.</p>
           <ul className="ask-hero__points">
@@ -34,6 +34,7 @@ export default async function FaceReadingPage() {
         </div>
         <div className="ask-hero__persona reveal reveal--delay">
           <div className="ask-persona-card">
+            <small>AI persona · Generated reading</small>
             <div className="ask-persona-avatar"><ScanFace size={26} /></div>
             <strong>Acharya Devraj Bhardwaj</strong>
             <span>Mukh Samudrik Shastri · Personal reading</span>

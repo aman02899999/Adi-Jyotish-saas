@@ -10,9 +10,9 @@ import { isRazorpayConfigured } from "@/lib/razorpay";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Tarot Mystic Divya · Tarot Card Reading",
+  title: "AI · Tarot Mystic Divya · Tarot Card Reading",
   description: "Ask your question, draw a three-card past-present-future tarot spread, and receive a full Hinglish tarot reading from Tarot Mystic Divya — Divine Light and Vision.",
-  openGraph: { title: "Tarot Mystic Divya · Tarot Reading", description: "Draw your cards, pay once, get your personal Hinglish tarot reading.", url: "/tarot-reading" },
+  openGraph: { title: "AI · Tarot Mystic Divya · Tarot Reading", description: "Draw your cards, pay once, get your personal Hinglish tarot reading.", url: "/tarot-reading" },
 };
 
 export default async function TarotReadingPage() {
@@ -24,7 +24,7 @@ export default async function TarotReadingPage() {
 
       <section className="ask-hero shell">
         <div className="ask-hero__copy reveal">
-          <p className="eyebrow"><span /> Ultra-premium · Tarot Reading</p>
+          <p className="eyebrow"><span /> AI tarot reading</p>
           <h1>Tarot Mystic<br /><em>Divya.</em></h1>
           <p className="ask-hero__lead">Apna sawaal likhein, teen cards ka spread khinchein — Bhoot, Vartaman, aur Bhavishya — aur Tarot Mystic Divya unhe padhkar aapke liye ek poori Hinglish reading taiyaar karti hain.</p>
           <ul className="ask-hero__points">
@@ -35,6 +35,7 @@ export default async function TarotReadingPage() {
         </div>
         <div className="ask-hero__persona reveal reveal--delay">
           <div className="ask-persona-card">
+            <small>AI persona · Generated reading</small>
             <div className="ask-persona-avatar"><Image src="/images/tarot-mystic-divya.jpg" alt="Tarot Mystic Divya" fill sizes="64px" /></div>
             <strong>Tarot Mystic Divya</strong>
             <span>Divine Light and Vision · Personal reading</span>

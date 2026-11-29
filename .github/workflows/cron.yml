@@ -1,32 +1,23 @@
 name: Uptime check
 
-# Manual only (Actions tab -> Uptime check -> Run workflow). It used to run every 15 minutes, which
-# is about 96 runs a day: billable GitHub Actions minutes on a private repo, and four live page
-# loads each time on the hosting plan. Run it by hand after a deploy instead.
 on:
   workflow_dispatch: {}
+  schedule:
+    - cron: "37 3 * * *"
+
+permissions:
+  contents: read
 
 jobs:
-  # Synthetic uptime check for the handful of routes real money actually flows through — a failed
-  # GitHub Actions run here (visible in the Actions tab, and emailable via GitHub's own workflow-
-  # failure notifications) is the cheapest possible "is the site actually up" alarm, with no new
-  # secrets beyond the SITE_URL this workflow already requires.
   uptime:
+    if: github.event_name == 'workflow_dispatch' || vars.UPTIME_MONITOR_ENABLED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Check critical routes are reachable
-        run: |
-          if [ -z "${{ secrets.SITE_URL }}" ]; then
-            echo "SITE_URL repo secret not set — skipping (nothing to check yet)."
-            exit 0
-          fi
-          failed=0
-          for path in "/" "/pricing" "/book" "/astrologers"; do
-            status=$(curl -sS -o /dev/null -w "%{http_code}" "${{ secrets.SITE_URL }}$path")
-            echo "$path -> $status"
-            if [ "$status" -ge 400 ]; then
-              echo "::error::$path returned $status"
-              failed=1
-            fi
-          done
-          exit $failed
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public routes
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: node scripts/check-uptime.mjs

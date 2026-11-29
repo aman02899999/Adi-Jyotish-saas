@@ -9,6 +9,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import { RevenuePlanner } from "@/components/revenue-planner";
 import { AdminShell } from "@/components/admin-shell";
 import { requireAdminPage } from "@/lib/admin-page";
 import { getAnalytics, parseReportRange } from "@/lib/analytics";
@@ -40,6 +41,8 @@ export default async function AdminInsightsPage({ searchParams }: { searchParams
       <article><span><Users size={19}/></span><div><small>Active members</small><strong>{metrics.activeMembers}</strong><em>{metrics.onboardingRate}% chart complete</em></div></article>
       <article><span><Sparkles size={19}/></span><div><small>Lifetime revenue</small><strong>₹{metrics.lifetimeRevenue.toLocaleString()}</strong><em>{metrics.publishedServices} services live</em></div></article>
     </section>
+
+    <RevenuePlanner />
 
     <div className="insights-grid">
       <section className="insight-card-large trend-report">

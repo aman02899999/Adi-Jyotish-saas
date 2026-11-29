@@ -29,7 +29,7 @@ export function TurnstileWidget({ onVerify }: { onVerify: (token: string) => voi
 
   return (
     <>
-      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onLoad={() => { setReady(true); render(); }} />
+      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onReady={() => { setReady(true); render(); }} />
       <div id={containerId} className="turnstile-widget" data-ready={ready} />
     </>
   );

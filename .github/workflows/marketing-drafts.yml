@@ -1,0 +1,36 @@
+name: Weekly social drafts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    if: vars.MARKETING_DRAFTS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install media tools and fonts
+        run: sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate copy and media
+        env:
+          MARKETING_OUTPUT: ${{ runner.temp }}/marketing-output
+        run: |
+          draft="$(node scripts/marketing-draft.mjs "$MARKETING_OUTPUT")"
+          node scripts/marketing-media.mjs "$draft"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-social-drafts
+          path: ${{ runner.temp }}/marketing-output
+          if-no-files-found: error
+          retention-days: 14

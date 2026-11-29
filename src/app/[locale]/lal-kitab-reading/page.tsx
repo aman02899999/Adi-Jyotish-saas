@@ -9,9 +9,9 @@ import { isRazorpayConfigured } from "@/lib/razorpay";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Pandit Girish Trivedi · Lal Kitab Remedial Reading",
+  title: "AI · Pandit Girish Trivedi · Lal Kitab Remedial Reading",
   description: "Share your birth details and concern, and receive a full Hinglish Lal Kitab reading with practical remedies (upay) from Pandit Girish Trivedi.",
-  openGraph: { title: "Pandit Girish Trivedi · Lal Kitab Reading", description: "Share your birth details, pay once, get your personal Hinglish Lal Kitab reading with remedies.", url: "/lal-kitab-reading" },
+  openGraph: { title: "AI · Pandit Girish Trivedi · Lal Kitab Reading", description: "Share your birth details, pay once, get your personal Hinglish Lal Kitab reading with remedies.", url: "/lal-kitab-reading" },
 };
 
 export default async function LalKitabReadingPage() {
@@ -23,7 +23,7 @@ export default async function LalKitabReadingPage() {
 
       <section className="ask-hero shell">
         <div className="ask-hero__copy reveal">
-          <p className="eyebrow"><span /> Ultra-premium · Lal Kitab</p>
+          <p className="eyebrow"><span /> AI Lal Kitab reading</p>
           <h1>Pandit Girish<br /><em>Trivedi.</em></h1>
           <p className="ask-hero__lead">Apni janm detail aur chinta likhein — Pandit Girish Trivedi Lal Kitab ki paramparik shaili mein aapke liye ek poori Hinglish reading aur saral gharelu upay taiyaar karte hain.</p>
           <ul className="ask-hero__points">
@@ -34,6 +34,7 @@ export default async function LalKitabReadingPage() {
         </div>
         <div className="ask-hero__persona reveal reveal--delay">
           <div className="ask-persona-card">
+            <small>AI persona · Generated reading</small>
             <div className="ask-persona-avatar"><BookOpen size={26} /></div>
             <strong>Pandit Girish Trivedi</strong>
             <span>Lal Kitab Visheshagya · Personal reading</span>

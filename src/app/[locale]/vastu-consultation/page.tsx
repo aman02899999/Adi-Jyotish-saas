@@ -9,9 +9,9 @@ import { isRazorpayConfigured } from "@/lib/razorpay";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Vastu Shastri Ramesh Chaturvedi · Vastu Consultation",
+  title: "AI · Vastu Shastri Ramesh Chaturvedi · Vastu Consultation",
   description: "Describe your home or office layout and receive a full Hinglish Vastu Shastra consultation with practical remedies from Vastu Shastri Ramesh Chaturvedi.",
-  openGraph: { title: "Vastu Shastri Ramesh Chaturvedi · Vastu Consultation", description: "Describe your property, pay once, get your personal Hinglish Vastu consultation.", url: "/vastu-consultation" },
+  openGraph: { title: "AI · Vastu Shastri Ramesh Chaturvedi · Vastu Consultation", description: "Describe your property, pay once, get your personal Hinglish Vastu consultation.", url: "/vastu-consultation" },
 };
 
 export default async function VastuConsultationPage() {
@@ -23,7 +23,7 @@ export default async function VastuConsultationPage() {
 
       <section className="ask-hero shell">
         <div className="ask-hero__copy reveal">
-          <p className="eyebrow"><span /> Ultra-premium · Vastu Shastra</p>
+          <p className="eyebrow"><span /> AI Vastu reading</p>
           <h1>Vastu Shastri<br /><em>Ramesh Chaturvedi.</em></h1>
           <p className="ask-hero__lead">Apne ghar ya office ka layout aur chinta likhein — Vastu Shastri Ramesh Chaturvedi use dhyan se padhkar aapke liye ek poori Hinglish consultation aur vyavaharik upay taiyaar karte hain.</p>
           <ul className="ask-hero__points">
@@ -34,6 +34,7 @@ export default async function VastuConsultationPage() {
         </div>
         <div className="ask-hero__persona reveal reveal--delay">
           <div className="ask-persona-card">
+            <small>AI persona · Generated reading</small>
             <div className="ask-persona-avatar"><Compass size={26} /></div>
             <strong>Vastu Shastri Ramesh Chaturvedi</strong>
             <span>Vastu Salahkar · Personal consultation</span>
