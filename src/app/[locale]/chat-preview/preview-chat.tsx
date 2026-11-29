@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Sparkles } from "lucide-react";
 import { TurnstileWidget, isTurnstileEnabled } from "@/components/turnstile-widget";
 import { Link } from "@/i18n/navigation";
-import { previewTopics, type PreviewTopic } from "@/lib/chat-preview";
+import { matchPreviewTopic, previewTopics, type PreviewTopic } from "@/lib/chat-preview";
 import styles from "./preview.module.css";
 
 export function PreviewChat({ locale }: { locale: "en" | "hi" }) {
@@ -12,9 +12,25 @@ export function PreviewChat({ locale }: { locale: "en" | "hi" }) {
   const [attempt, setAttempt] = useState(0);
   const [pending, setPending] = useState(false);
   const [answer, setAnswer] = useState<{ topic: PreviewTopic; reply: string; source: "ai" | "guide" }>();
+  const [question, setQuestion] = useState("");
+  const [unmatched, setUnmatched] = useState(false);
   const hindi = locale === "hi";
 
+  function submitQuestion(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const topic = matchPreviewTopic(question);
+    if (topic) {
+      setQuestion("");
+      void ask(topic);
+    } else {
+      setAnswer(undefined);
+      setUnmatched(true);
+    }
+  }
+
   async function ask(topic: PreviewTopic) {
+    setUnmatched(false);
     setPending(true);
     const fallback = { topic, reply: previewTopics[topic].reply[locale], source: "guide" } as const;
     try {
@@ -48,7 +64,9 @@ export function PreviewChat({ locale }: { locale: "en" | "hi" }) {
         </div>
       </header>
       <div className={styles.thread} aria-live="polite" aria-busy={pending}>
-        {answer ? (
+        {unmatched ? (
+          <p className={styles.bubble}>{hindi ? "कुंडली, पंचांग, कुंडली मिलान या बुकिंग में से एक विषय चुनें।" : "Choose one topic to continue: Kundli, Panchang, compatibility or booking."}</p>
+        ) : answer ? (
           <>
             <p className={styles.question}>{previewTopics[answer.topic][locale]}</p>
             <div className={styles.bubble}>
@@ -61,6 +79,14 @@ export function PreviewChat({ locale }: { locale: "en" | "hi" }) {
           <p className={styles.bubble}>{hindi ? "नमस्ते! आज आप ज्योतिष के बारे में क्या जानना चाहेंगे?" : "Namaste! What would you like to learn about Jyotish today?"}</p>
         )}
       </div>
+      <form className={styles.askForm} onSubmit={submitQuestion}>
+        <label htmlFor="jyotish-guide-question">{hindi ? "अपना सवाल लिखें" : "Type a question"}</label>
+        <div>
+          <input id="jyotish-guide-question" value={question} onChange={(event) => setQuestion(event.currentTarget.value)} maxLength={180} autoComplete="off" />
+          <button type="submit" disabled={pending || !question.trim()}>{hindi ? "पूछें" : "Ask"}</button>
+        </div>
+        <small>{hindi ? "जन्म विवरण या फ़ोन नंबर साझा न करें।" : "Keep birth details and phone numbers out of your question."}</small>
+      </form>
       <div className={styles.topics}>
         {(Object.keys(previewTopics) as PreviewTopic[]).map((topic) => (
           <button key={topic} type="button" disabled={pending} onClick={() => void ask(topic)}>{previewTopics[topic][locale]}</button>

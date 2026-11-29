@@ -10,3 +10,20 @@ export type PreviewTopic = keyof typeof previewTopics;
 export function isPreviewTopic(value: unknown): value is PreviewTopic {
   return typeof value === "string" && Object.hasOwn(previewTopics, value);
 }
+
+const guideAliases: Record<PreviewTopic, RegExp> = {
+  kundli: /\b(kundli|kundali|birth chart|janam patri)\b|कुंडली|कुण्डली|जन्मपत्री/u,
+  panchang: /\b(panchang|panchanga|tithi|nakshatra)\b|पंचांग|पञ्चाङ्ग|तिथि|नक्षत्र/u,
+  matching: /\b(matching|compatibility|milan|ashtakoot|match)\b|मिलान|अष्टकूट/u,
+  consultation: /\b(booking|book|appointment|consultation|astrologer)\b|बुक|परामर्श|ज्योतिषी/u,
+};
+
+export function matchPreviewTopic(question: string): PreviewTopic | undefined {
+  const text = question.normalize("NFKC").toLowerCase().trim();
+  if (!text || text.length > 180) return undefined;
+  const matching = guideAliases.matching.test(text);
+  const matches = (Object.keys(guideAliases) as PreviewTopic[]).filter((topic) =>
+    !(topic === "kundli" && matching) && guideAliases[topic].test(text),
+  );
+  return matches.length === 1 ? matches[0] : undefined;
+}

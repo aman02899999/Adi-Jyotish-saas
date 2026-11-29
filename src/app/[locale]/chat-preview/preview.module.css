@@ -62,3 +62,10 @@
 @media (max-width: 790px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
 }
+
+.askForm label { display: block; font-weight: 650; margin-bottom: .35rem; }
+.askForm > div { display: flex; gap: .5rem; }
+.askForm input { min-width: 0; flex: 1; border: 1px solid #789687; border-radius: .6rem; padding: .65rem; background: white; color: var(--ink); }
+.askForm button { background: #255448; color: white; border: 0; padding: .6rem 1rem; border-radius: .6rem; }
+.askForm button:disabled { opacity: .65; }
+.askForm small { display: block; margin-top: .35rem; }

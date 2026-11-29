@@ -10,9 +10,9 @@ import { isRazorpayConfigured } from "@/lib/razorpay";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Ask Shree Santram Shashtri · Instant Live Reading",
+  title: "AI · Ask Shree Santram Shashtri · Instant Live Reading",
   description: "Get an instant, personal Vedic astrology answer from our Live Jyotish guide, Shree Santram Shashtri — pay once, receive your reading in moments.",
-  openGraph: { title: "Ask Shree Santram Shashtri · Instant Live Reading", description: "Pay once, ask your question, receive an instant personal Jyotish reading.", url: "/ask" },
+  openGraph: { title: "AI · Ask Shree Santram Shashtri · Instant Live Reading", description: "Pay once, ask your question, receive an instant personal Jyotish reading.", url: "/ask" },
 };
 
 export default async function AskPage() {
@@ -25,7 +25,7 @@ export default async function AskPage() {
 
       <section className="ask-hero shell">
         <div className="ask-hero__copy reveal">
-          <p className="eyebrow"><span /> Instant Live reading</p>
+          <p className="eyebrow"><span /> AI Jyotish reading</p>
           <h1>Ask<br /><em>Shree Santram Shashtri.</em></h1>
           <p className="ask-hero__lead">Share your birth details and your question. Our Live Jyotish guide studies your chart and answers in moments — no waiting for an appointment.</p>
           <ul className="ask-hero__points">
@@ -36,6 +36,7 @@ export default async function AskPage() {
         </div>
         <div className="ask-hero__persona reveal reveal--delay">
           <div className="ask-persona-card">
+            <small>AI persona · Generated reading</small>
             <div className="ask-persona-avatar"><Sparkles size={26} /></div>
             <strong>Shree Santram Shashtri</strong>
             <span>Live Jyotish Guide · Available instantly</span>
