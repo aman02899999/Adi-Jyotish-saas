@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { Check, Sparkles, X } from "lucide-react";
 import type { MembershipPlan } from "@/lib/plans";
+import { trackEvent } from "@/lib/track-event";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 
 type CurrentSubscription = { planId: string; status: string; billingInterval: "monthly" | "yearly" } | null;
@@ -33,6 +34,7 @@ export function PricingPlans({ plans, memberSignedIn, member, currentSubscriptio
       const data = await response.json();
       if (!response.ok || !data.subscriptionId) throw new Error(data.error || "Subscription could not be started.");
 
+      trackEvent("membership_checkout_started", { billing_interval: interval });
       await openRazorpayCheckout({
         key: data.key,
         subscription_id: data.subscriptionId,
@@ -49,7 +51,10 @@ export function PricingPlans({ plans, memberSignedIn, member, currentSubscriptio
           const verifyData = await verify.json();
           setNotice(verify.ok ? "Membership activated. Redirecting to Billing…" : (verifyData.error || "Payment could not be confirmed. Contact support if you were charged."));
           setLoadingId(null);
-          if (verify.ok) setTimeout(() => window.location.assign("/dashboard/billing"), 1200);
+          if (verify.ok) {
+            trackEvent("membership_payment_verified", { billing_interval: interval });
+            setTimeout(() => window.location.assign("/dashboard/billing"), 1200);
+          }
         },
         onDismiss: () => setLoadingId(null),
       });

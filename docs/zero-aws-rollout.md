@@ -49,3 +49,18 @@ If the AWS account offers an eligible Bedrock Playground model, use a small batc
 5. Validate the public routes, saved chat, staging payments and draft generator with AWS configuration absent. Export any experiments before expiry and confirm there are no AWS runtime calls or schedules. Document the approved deployment and recovery path.
 
 See [preview setup and API checks](chat-first-automation.md) and the [Supabase migration runbook](supabase-migration.md).
+
+## Rebuilt homepage and local operations
+
+The English and Hindi homepages now use the same chat-first hero as the preview. English retains the configured CMS hero copy and links. Hindi uses localized hero copy. The free chart, practitioner directory, bookings, pricing and the other existing home sections continue to use the repository’s data paths.
+
+Membership checkout starts and payment verification emit separate events through the existing analytics integration when configured. Reserving a consultation no longer emits a purchase event. Use verified gateway reports as the financial record.
+
+The marketing workflow now exports copy, a 1080 × 1350 PNG, a vertical cover and an eight-second 1080 × 1920 silent video draft. To reproduce locally, install FFmpeg and the Noto fonts for Latin and Devanagari, run `npm ci`, then run:
+
+```sh
+draft="$(node scripts/marketing-draft.mjs /tmp/astronomers-drafts)"
+node scripts/marketing-media.mjs "$draft"
+```
+
+The uptime workflow can be run manually now. Set `UPTIME_MONITOR_ENABLED=true` after confirming the production host to run it daily at about 9:07 a.m. India time. It checks the configured canonical host (or defaults to www), fails for redirects, non-success responses, platform error headers and network failures, and covers booking, pricing, discovery and crawler endpoints.

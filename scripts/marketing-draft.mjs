@@ -24,19 +24,25 @@ const draft = {
   status: "draft",
   date: stamp,
   topic: title,
+  headlineHindi: hindiTitle,
   instagram: {
     caption: `${hindiTitle}\n${hinglish}\n${english}\nFind the tool through the link in bio.\n#Jyotish #VedicAstrology`,
     bioLink: tracked("instagram"),
-    assetBrief: "Create a vertical card with an original illustration and the Hindi title. Add alt text before posting.",
+    asset: `${stamp}-poster.png`,
+    altText: `Adi Jyotish Guru poster. ${hindiTitle} — ${title}. Explore the free tool at Astronomers.in.`,
   },
   facebook: { message: `${title}\n\n${english}\n\n${hinglish}\n\n${tracked("facebook")}` },
   youtube: {
     title: `${hindiTitle} | ${title}`,
     narration: `${hindiTitle} ${hinglish} ज़्यादा जानने के लिए Astronomers.in का टूल खोलें।`,
     description: `${english}\nExplore the tool: ${tracked("youtube")}`,
-    assetBrief: "Record a short vertical video. Use original visuals and audio and add readable captions.",
+    asset: `${stamp}-short.mp4`,
+    cover: `${stamp}-short-cover.png`,
+    assetBrief: "This draft is silent and displays the headline on screen. Use the narration as an optional voice-over script.",
   },
 };
 const output = process.argv[2] ?? "marketing-output";
 await mkdir(output, { recursive: true });
-await writeFile(`${output}/${stamp}.json`, JSON.stringify(draft, null, 2) + "\n");
+const draftPath = `${output}/${stamp}.json`;
+await writeFile(draftPath, JSON.stringify(draft, null, 2) + "\n");
+console.log(draftPath);

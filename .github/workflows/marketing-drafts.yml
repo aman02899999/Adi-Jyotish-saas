@@ -19,7 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/marketing-draft.mjs "${{ runner.temp }}/marketing-output"
+      - name: Install media tools and fonts
+        run: sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate copy and media
+        env:
+          MARKETING_OUTPUT: ${{ runner.temp }}/marketing-output
+        run: |
+          draft="$(node scripts/marketing-draft.mjs "$MARKETING_OUTPUT")"
+          node scripts/marketing-media.mjs "$draft"
       - uses: actions/upload-artifact@v4
         with:
           name: weekly-social-drafts
