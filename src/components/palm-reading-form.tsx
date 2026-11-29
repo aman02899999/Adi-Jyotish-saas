@@ -39,17 +39,19 @@ function UploadSlot({ label, hint, file, previewUrl, onSelect }: {
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   return (
-    <div className="palm-upload-slot" onClick={() => inputRef.current?.click()}>
+    <>
       <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => { const picked = event.target.files?.[0]; if (picked) onSelect(picked); }} />
-      {previewUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element -- a local object: URL preview, not a next/image-eligible remote asset
-        <img src={previewUrl} alt={`${label} preview`} className="palm-upload-slot__preview" />
-      ) : (
-        <UploadCloud size={26} />
-      )}
-      <strong>{label}</strong>
-      <span>{file ? file.name : hint}</span>
-    </div>
+      <button type="button" className="palm-upload-slot" onClick={() => inputRef.current?.click()}>
+        {previewUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a local object: URL preview, not a next/image-eligible remote asset
+          <img src={previewUrl} alt={`${label} preview`} className="palm-upload-slot__preview" />
+        ) : (
+          <UploadCloud size={26} />
+        )}
+        <strong>{label}</strong>
+        <span>{file ? file.name : hint}</span>
+      </button>
+    </>
   );
 }
 
@@ -216,6 +218,7 @@ export function PalmReadingForm({ member, price, currency, onlinePaymentsAvailab
       <div className="booking-fields">
         <label className="wide"><span>Aapka naam</span><div><UserRound size={16} /><input value={clientName} onChange={(event) => setClientName(event.target.value)} placeholder="Poora naam" /></div></label>
       </div>
+      <p className="palm-upload-tip">Reading submit karne par hum aapki tasveerein store karte hain aur AI reading banane ke liye Google ko bhejte hain. <Link href="/privacy">Privacy policy</Link></p>
       <div className="palm-upload-grid">
         <UploadSlot label="Bayan Haath (Left Palm)" hint="Yahan click karke photo chunein" file={leftFile} previewUrl={leftPreview} onSelect={(file) => pickSlot("left", file)} />
         <UploadSlot label="Dayan Haath (Right Palm)" hint="Yahan click karke photo chunein" file={rightFile} previewUrl={rightPreview} onSelect={(file) => pickSlot("right", file)} />

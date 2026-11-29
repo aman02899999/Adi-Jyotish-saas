@@ -28,3 +28,24 @@ test("the sitemap lists English and Hindi homepages", async ({ request }) => {
   expect(xml).toMatch(/hreflang="en"/);
   expect(xml).toMatch(/hreflang="hi"/);
 });
+
+test("members can open reading photo pickers with the keyboard", async ({ browser }) => {
+  const page = await browser.newPage({ storageState: "e2e/.auth/member.json" });
+  try {
+    for (const [route, names] of [
+      ["/palm-reading", ["Bayan Haath", "Dayan Haath"]],
+      ["/face-reading", ["Photo chunein"]],
+    ] as const) {
+      await page.goto(route);
+      for (const name of names) {
+        const picker = page.getByRole("button", { name: new RegExp(name) });
+        await picker.focus();
+        const [chooser] = await Promise.all([page.waitForEvent("filechooser"), picker.press("Enter")]);
+        expect(chooser.isMultiple()).toBe(route === "/face-reading");
+      }
+      await expect(page.getByText(/tasveerein store karte hain/)).toBeVisible();
+    }
+  } finally {
+    await page.close();
+  }
+});
